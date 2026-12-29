@@ -166,7 +166,7 @@ def compute_met_params(temperature, dewpoint_temperature, pressure):
         mfactor = Image(1.0).subtract(ea.multiply(1.0-epsilon).divide(pressure))
         rho = pressure.divide(temperature.multiply(Rdry)).multiply(mfactor)
         cp = ((Image(1.0).subtract(q)).multiply(c_pd)).add(q.multiply(c_pv))
-        s = ea.multiply(a3*(T0-a4)).divide((temperature.subtract(a4)).pow(2))
+        s = teten(temperature).multiply(a3*(T0-a4)).divide((temperature.subtract(a4)).pow(2))
         psicr = cp.multiply(pressure).divide(Lambda.multiply(epsilon*1e6))
         taylor = s.divide(s.add(psicr))
         met_params = q.addBands(ea).addBands(rho).addBands(cp).addBands(s).addBands(Lambda).addBands(psicr).addBands(taylor)
@@ -181,7 +181,7 @@ def compute_met_params(temperature, dewpoint_temperature, pressure):
         # desat/dT = 
         # a3*(T0-a4) *   a1*np.exp(a3*(T-T0)/(T-a4))    /(T-a4)**2
         # = a3*(t0-a4) * esat / (T-a4)**2
-        s = a3*(T0-a4)*ea/((temperature-a4)**2)  # in Pa K-1
+        s = a3*(T0-a4)*teten(temperature)/((temperature-a4)**2)  # in Pa K-1
         # Psicrometric constant 
         psicr = cp*pressure/(epsilon*Lambda*1e6)  # Pa/K  
         # Priestley-Taylor term DELTA/ (DELTA+GAMMA)
